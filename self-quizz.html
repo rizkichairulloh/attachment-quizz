@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attachment Style Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+      .slide-in {
+        animation: slideIn 0.5s ease-out;
+      }
+      .pulse-animate {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+      .option-btn {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .option-btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(102, 126, 234, 0.1);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+      .option-btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+      .progress-bar {
+        transition: width 0.5s ease;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen gradient-bg flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl">
+      <!-- Welcome Screen -->
+      <div
+        id="welcome"
+        class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 fade-in"
+      >
+        <div class="text-center mb-8">
+          <div
+            class="inline-block p-4 bg-purple-100 rounded-full mb-6 pulse-animate"
+          >
+            <svg
+              class="w-16 h-16 text-purple-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+              ></path>
+            </svg>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-4">
+            Attachment Style Quiz
+          </h1>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-6">
+            Kuis Gaya Kelekatan
+          </h2>
+          <p class="text-gray-600 text-lg mb-2">
+            Discover how you connect in relationships
+          </p>
+          <p class="text-gray-600 text-lg">
+            Temukan cara Anda terhubung dalam hubungan
+          </p>
+        </div>
+
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start space-x-3">
+            <div
+              class="flex-shrink-0 w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mt-1"
+            >
+              ✓
+            </div>
+            <p class="text-gray-700">
+              8 thoughtful questions / 8 pertanyaan mendalam
+            </p>
+          </div>
+          <div class="flex items-start space-x-3">
+            <div
+              class="flex-shrink-0 w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mt-1"
+            >
+              ✓
+            </div>
+            <p class="text-gray-700">
+              Takes 2-3 minutes / Memakan waktu 2-3 menit
+            </p>
+          </div>
+          <div class="flex items-start space-x-3">
+            <div
+              class="flex-shrink-0 w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mt-1"
+            >
+              ✓
+            </div>
+            <p class="text-gray-700">
+              Get personalized insights / Dapatkan wawasan personal
+            </p>
+          </div>
+        </div>
+
+        <button
+          onclick="startQuiz()"
+          class="w-full gradient-bg text-white font-bold py-4 px-8 rounded-xl text-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
+        >
+          Begin Journey / Mulai Perjalanan
+        </button>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div id="quiz" class="hidden bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+        <div class="mb-8">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-purple-600" id="progress-text"
+              >Question 1 of 8</span
+            >
+            <span
+              class="text-sm font-medium text-purple-600"
+              id="progress-text-id"
+              >Pertanyaan 1 dari 8</span
+            >
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              id="progress-bar"
+              class="progress-bar bg-gradient-to-r from-purple-500 to-purple-700 h-2 rounded-full"
+              style="width: 12.5%"
+            ></div>
+          </div>
+        </div>
+
+        <div id="question-container" class="mb-8">
+          <h3
+            class="text-2xl md:text-3xl font-bold text-gray-800 mb-3"
+            id="question-en"
+          ></h3>
+          <p
+            class="text-xl md:text-2xl font-semibold text-gray-600 mb-8"
+            id="question-id"
+          ></p>
+
+          <div id="options-container" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div
+        id="results"
+        class="hidden bg-white rounded-3xl shadow-2xl p-8 md:p-12"
+      >
+        <div class="text-center mb-8">
+          <div class="inline-block p-4 bg-purple-100 rounded-full mb-6">
+            <svg
+              class="w-16 h-16 text-purple-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-2">
+            Your Attachment Style
+          </h2>
+          <p class="text-2xl md:text-3xl font-bold text-gray-700 mb-6">
+            Gaya Kelekatan Anda
+          </p>
+          <h3
+            id="result-style"
+            class="text-4xl md:text-5xl font-bold text-purple-600 mb-2"
+          ></h3>
+          <p
+            id="result-style-id"
+            class="text-3xl md:text-4xl font-bold text-purple-500 mb-8"
+          ></p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="bg-purple-50 rounded-2xl p-6">
+            <h4 class="font-bold text-xl text-gray-800 mb-3">
+              What This Means / Apa Artinya Ini
+            </h4>
+            <p id="result-description-en" class="text-gray-700 mb-4"></p>
+            <p id="result-description-id" class="text-gray-600"></p>
+          </div>
+
+          <div class="bg-blue-50 rounded-2xl p-6">
+            <h4 class="font-bold text-xl text-gray-800 mb-3">
+              Strengths / Kekuatan
+            </h4>
+            <p id="result-strengths-en" class="text-gray-700 mb-4"></p>
+            <p id="result-strengths-id" class="text-gray-600"></p>
+          </div>
+
+          <div class="bg-green-50 rounded-2xl p-6">
+            <h4 class="font-bold text-xl text-gray-800 mb-3">
+              Growth Areas / Area Pengembangan
+            </h4>
+            <p id="result-growth-en" class="text-gray-700 mb-4"></p>
+            <p id="result-growth-id" class="text-gray-600"></p>
+          </div>
+        </div>
+
+        <button
+          onclick="restartQuiz()"
+          class="w-full mt-8 gradient-bg text-white font-bold py-4 px-8 rounded-xl text-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
+        >
+          Take Quiz Again / Ulangi Kuis
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          en: "When someone gets too close emotionally, I tend to...",
+          id: "Ketika seseorang terlalu dekat secara emosional, saya cenderung...",
+          options: [
+            {
+              en: "Feel comfortable and appreciate the closeness",
+              id: "Merasa nyaman dan menghargai kedekatan",
+              score: { secure: 3 },
+            },
+            {
+              en: "Feel overwhelmed and need space",
+              id: "Merasa kewalahan dan butuh ruang",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "Worry they might leave me",
+              id: "Khawatir mereka mungkin meninggalkan saya",
+              score: { anxious: 3 },
+            },
+            {
+              en: "Feel confused about what I want",
+              id: "Merasa bingung tentang apa yang saya inginkan",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "In conflicts with loved ones, I usually...",
+          id: "Dalam konflik dengan orang-orang terkasih, saya biasanya...",
+          options: [
+            {
+              en: "Communicate openly to resolve issues",
+              id: "Berkomunikasi secara terbuka untuk menyelesaikan masalah",
+              score: { secure: 3 },
+            },
+            {
+              en: "Withdraw and need time alone",
+              id: "Menarik diri dan butuh waktu sendiri",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "Get very upset and seek reassurance",
+              id: "Sangat kesal dan mencari kepastian",
+              score: { anxious: 3 },
+            },
+            {
+              en: "Want closeness but push people away",
+              id: "Ingin dekat tapi mendorong orang menjauh",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "My view on independence in relationships is...",
+          id: "Pandangan saya tentang kemandirian dalam hubungan adalah...",
+          options: [
+            {
+              en: "I balance closeness and independence well",
+              id: "Saya menyeimbangkan kedekatan dan kemandirian dengan baik",
+              score: { secure: 3 },
+            },
+            {
+              en: "I highly value my independence",
+              id: "Saya sangat menghargai kemandirian saya",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "I prefer a lot of togetherness",
+              id: "Saya lebih suka banyak kebersamaan",
+              score: { anxious: 3 },
+            },
+            {
+              en: "I want both but struggle to achieve it",
+              id: "Saya menginginkan keduanya tapi kesulitan mencapainya",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "When I'm feeling vulnerable, I...",
+          id: "Ketika saya merasa rentan, saya...",
+          options: [
+            {
+              en: "Can share my feelings comfortably",
+              id: "Dapat berbagi perasaan dengan nyaman",
+              score: { secure: 3 },
+            },
+            {
+              en: "Keep my feelings to myself",
+              id: "Menyimpan perasaan untuk diri sendiri",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "Strongly need comfort from others",
+              id: "Sangat membutuhkan kenyamanan dari orang lain",
+              score: { anxious: 3 },
+            },
+            {
+              en: "Want support but fear rejection",
+              id: "Ingin dukungan tapi takut ditolak",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "My typical response when a partner needs space is...",
+          id: "Respons khas saya ketika pasangan butuh ruang adalah...",
+          options: [
+            {
+              en: "I understand and give them space",
+              id: "Saya memahami dan memberi mereka ruang",
+              score: { secure: 3 },
+            },
+            {
+              en: "I feel relieved and appreciate it",
+              id: "Saya merasa lega dan menghargainya",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "I worry about what this means for us",
+              id: "Saya khawatir tentang apa artinya ini bagi kita",
+              score: { anxious: 3 },
+            },
+            {
+              en: "I'm uncertain how to respond",
+              id: "Saya tidak yakin bagaimana merespons",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "I trust others...",
+          id: "Saya mempercayai orang lain...",
+          options: [
+            {
+              en: "Relatively easily once I get to know them",
+              id: "Relatif mudah setelah saya mengenal mereka",
+              score: { secure: 3 },
+            },
+            {
+              en: "With difficulty; I'm self-reliant",
+              id: "Dengan kesulitan; saya mandiri",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "Quickly but worry about being let down",
+              id: "Dengan cepat tapi khawatir dikecewakan",
+              score: { anxious: 3 },
+            },
+            {
+              en: "I want to but find it very hard",
+              id: "Saya ingin tapi sangat sulit",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "My comfort with intimacy is...",
+          id: "Kenyamanan saya dengan keintiman adalah...",
+          options: [
+            {
+              en: "Generally high and natural",
+              id: "Umumnya tinggi dan alami",
+              score: { secure: 3 },
+            },
+            {
+              en: "Low; I prefer emotional distance",
+              id: "Rendah; saya lebih suka jarak emosional",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "Very high; I crave deep connection",
+              id: "Sangat tinggi; saya mendambakan koneksi yang dalam",
+              score: { anxious: 3 },
+            },
+            {
+              en: "Mixed; I want it but it scares me",
+              id: "Campur aduk; saya menginginkannya tapi itu menakutkan",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+        {
+          en: "When relationships end, I typically...",
+          id: "Ketika hubungan berakhir, saya biasanya...",
+          options: [
+            {
+              en: "Process emotions and move forward healthily",
+              id: "Memproses emosi dan melangkah maju dengan sehat",
+              score: { secure: 3 },
+            },
+            {
+              en: "Move on quickly without much emotion",
+              id: "Melanjutkan dengan cepat tanpa banyak emosi",
+              score: { avoidant: 3 },
+            },
+            {
+              en: "Struggle significantly and feel heartbroken",
+              id: "Sangat berjuang dan merasa patah hati",
+              score: { anxious: 3 },
+            },
+            {
+              en: "Feel relief mixed with sadness",
+              id: "Merasa lega bercampur kesedihan",
+              score: { fearful: 3 },
+            },
+          ],
+        },
+      ];
+
+      const attachmentStyles = {
+        secure: {
+          en: "Secure Attachment",
+          id: "Kelekatan Aman",
+          descEn:
+            "You feel comfortable with intimacy and independence. You can form healthy, balanced relationships and communicate your needs effectively. You trust others and feel secure in your relationships.",
+          descId:
+            "Anda merasa nyaman dengan keintiman dan kemandirian. Anda dapat membentuk hubungan yang sehat dan seimbang serta mengkomunikasikan kebutuhan Anda secara efektif. Anda mempercayai orang lain dan merasa aman dalam hubungan Anda.",
+          strengthsEn:
+            "You're emotionally available, have healthy boundaries, communicate well, and can handle conflict constructively. You're comfortable with closeness and independence.",
+          strengthsId:
+            "Anda tersedia secara emosional, memiliki batasan yang sehat, berkomunikasi dengan baik, dan dapat menangani konflik secara konstruktif. Anda nyaman dengan kedekatan dan kemandirian.",
+          growthEn:
+            "Continue nurturing your relationships while maintaining your healthy patterns. Be patient with partners who may have different attachment styles.",
+          growthId:
+            "Terus pelihara hubungan Anda sambil mempertahankan pola sehat Anda. Bersabarlah dengan pasangan yang mungkin memiliki gaya kelekatan berbeda.",
+        },
+        avoidant: {
+          en: "Avoidant Attachment",
+          id: "Kelekatan Menghindar",
+          descEn:
+            "You value independence highly and may feel uncomfortable with too much closeness. You tend to be self-reliant and may withdraw when relationships become too intimate. You might suppress emotions to maintain distance.",
+          descId:
+            "Anda sangat menghargai kemandirian dan mungkin merasa tidak nyaman dengan kedekatan yang berlebihan. Anda cenderung mandiri dan mungkin menarik diri ketika hubungan menjadi terlalu intim. Anda mungkin menekan emosi untuk menjaga jarak.",
+          strengthsEn:
+            "You're independent, self-sufficient, calm under pressure, and value personal space. You're comfortable being alone and don't rely on others for validation.",
+          strengthsId:
+            "Anda mandiri, swasembada, tenang di bawah tekanan, dan menghargai ruang pribadi. Anda nyaman sendirian dan tidak bergantung pada orang lain untuk validasi.",
+          growthEn:
+            "Practice opening up emotionally to trusted people. Remember that vulnerability is a strength, not a weakness. Work on expressing your feelings and needs more openly.",
+          growthId:
+            "Berlatihlah membuka diri secara emosional kepada orang yang dipercaya. Ingat bahwa kerentanan adalah kekuatan, bukan kelemahan. Bekerjalah untuk mengekspresikan perasaan dan kebutuhan Anda lebih terbuka.",
+        },
+        anxious: {
+          en: "Anxious Attachment",
+          id: "Kelekatan Cemas",
+          descEn:
+            "You crave closeness and intimacy but may worry about relationships. You might need frequent reassurance and can feel insecure when partners need space. You deeply care about your relationships and invest heavily in them.",
+          descId:
+            "Anda mendambakan kedekatan dan keintiman tetapi mungkin khawatir tentang hubungan. Anda mungkin memerlukan kepastian yang sering dan dapat merasa tidak aman ketika pasangan butuh ruang. Anda sangat peduli tentang hubungan Anda dan berinvestasi besar di dalamnya.",
+          strengthsEn:
+            "You're emotionally expressive, deeply caring, intuitive about others' feelings, and highly committed to relationships. You create deep emotional connections.",
+          strengthsId:
+            "Anda ekspresif secara emosional, sangat peduli, intuitif tentang perasaan orang lain, dan sangat berkomitmen pada hubungan. Anda menciptakan koneksi emosional yang dalam.",
+          growthEn:
+            "Work on building self-confidence and finding security within yourself. Practice self-soothing techniques and develop interests outside relationships. Trust that you are worthy of love.",
+          growthId:
+            "Bekerjalah membangun kepercayaan diri dan menemukan keamanan dalam diri sendiri. Praktikkan teknik menenangkan diri dan kembangkan minat di luar hubungan. Percayalah bahwa Anda layak dicintai.",
+        },
+        fearful: {
+          en: "Fearful-Avoidant Attachment",
+          id: "Kelekatan Takut-Menghindar",
+          descEn:
+            "You desire close relationships but fear getting hurt. You may send mixed signals, wanting intimacy but pulling away when you get it. You might struggle with trust and have difficulty regulating emotions in relationships.",
+          descId:
+            "Anda menginginkan hubungan dekat tetapi takut terluka. Anda mungkin mengirim sinyal yang membingungkan, menginginkan keintiman tetapi menarik diri ketika mendapatkannya. Anda mungkin berjuang dengan kepercayaan dan kesulitan mengatur emosi dalam hubungan.",
+          strengthsEn:
+            "You're empathetic, self-aware, protective of loved ones, and capable of deep emotional understanding. You're sensitive to others' needs.",
+          strengthsId:
+            "Anda empatik, sadar diri, protektif terhadap orang yang dicintai, dan mampu memahami emosi secara mendalam. Anda sensitif terhadap kebutuhan orang lain.",
+          growthEn:
+            "Consider therapy to work through past hurts. Practice staying present in relationships and communicate your fears to trusted partners. Build self-compassion and challenge negative beliefs about relationships.",
+          growthId:
+            "Pertimbangkan terapi untuk mengatasi luka masa lalu. Praktikkan tetap hadir dalam hubungan dan komunikasikan ketakutan Anda kepada pasangan yang dipercaya. Bangun welas asih diri dan tantang keyakinan negatif tentang hubungan.",
+        },
+      };
+
+      let currentQuestion = 0;
+      let scores = { secure: 0, avoidant: 0, anxious: 0, fearful: 0 };
+
+      function startQuiz() {
+        document.getElementById("welcome").classList.add("hidden");
+        document.getElementById("quiz").classList.remove("hidden");
+        document.getElementById("quiz").classList.add("fade-in");
+        showQuestion();
+      }
+
+      function showQuestion() {
+        const q = questions[currentQuestion];
+        document.getElementById("question-en").textContent = q.en;
+        document.getElementById("question-id").textContent = q.id;
+
+        const container = document.getElementById("options-container");
+        container.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+          const btn = document.createElement("button");
+          btn.className =
+            "option-btn w-full text-left p-5 rounded-xl border-2 border-gray-200 hover:border-purple-400 hover:bg-purple-50 card-hover";
+          btn.innerHTML = `
+                    <p class="font-semibold text-gray-800 mb-1">${option.en}</p>
+                    <p class="text-gray-600">${option.id}</p>
+                `;
+          btn.onclick = () => selectAnswer(option.score);
+          container.appendChild(btn);
+
+          setTimeout(() => {
+            btn.classList.add("slide-in");
+          }, index * 100);
+        });
+
+        updateProgress();
+      }
+
+      function selectAnswer(score) {
+        for (let style in score) {
+          scores[style] += score[style];
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+          document.getElementById("quiz").classList.remove("fade-in");
+          setTimeout(() => {
+            document.getElementById("quiz").classList.add("fade-in");
+            showQuestion();
+          }, 100);
+        } else {
+          showResults();
+        }
+      }
+
+      function updateProgress() {
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById("progress-bar").style.width = progress + "%";
+        document.getElementById("progress-text").textContent =
+          `Question ${currentQuestion + 1} of ${questions.length}`;
+        document.getElementById("progress-text-id").textContent =
+          `Pertanyaan ${currentQuestion + 1} dari ${questions.length}`;
+      }
+
+      function showResults() {
+        const maxScore = Math.max(...Object.values(scores));
+        const resultStyle = Object.keys(scores).find(
+          (key) => scores[key] === maxScore,
+        );
+        const result = attachmentStyles[resultStyle];
+
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("results").classList.remove("hidden");
+        document.getElementById("results").classList.add("fade-in");
+
+        document.getElementById("result-style").textContent = result.en;
+        document.getElementById("result-style-id").textContent = result.id;
+        document.getElementById("result-description-en").textContent =
+          result.descEn;
+        document.getElementById("result-description-id").textContent =
+          result.descId;
+        document.getElementById("result-strengths-en").textContent =
+          result.strengthsEn;
+        document.getElementById("result-strengths-id").textContent =
+          result.strengthsId;
+        document.getElementById("result-growth-en").textContent =
+          result.growthEn;
+        document.getElementById("result-growth-id").textContent =
+          result.growthId;
+      }
+
+      function restartQuiz() {
+        currentQuestion = 0;
+        scores = { secure: 0, avoidant: 0, anxious: 0, fearful: 0 };
+        document.getElementById("results").classList.add("hidden");
+        document.getElementById("welcome").classList.remove("hidden");
+        document.getElementById("welcome").classList.add("fade-in");
+      }
+    </script>
+  </body>
+</html>
